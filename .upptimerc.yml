@@ -11,6 +11,19 @@ repo: sitemark-status
 workflowSchedule:
   uptime: "*/10 * * * *"
 
+# Alerts (Telegram, Slack, email) are NOT configured in this file. Upptime reads them from
+# GitHub repository secrets (Settings > Secrets and variables > Actions > Secrets, not
+# Variables). Each provider needs its enable flag set to `true` plus its own values:
+#   Telegram  NOTIFICATION_TELEGRAM=true, NOTIFICATION_TELEGRAM_BOT_KEY, NOTIFICATION_TELEGRAM_CHAT_ID
+#   Slack     NOTIFICATION_SLACK=true, NOTIFICATION_SLACK_WEBHOOK_URL
+#   Email     NOTIFICATION_EMAIL=true, NOTIFICATION_EMAIL_FROM, NOTIFICATION_EMAIL_TO, then one
+#             sender, e.g. SMTP: NOTIFICATION_EMAIL_SMTP=true, _SMTP_HOST, _SMTP_PORT,
+#             _SMTP_USERNAME, _SMTP_PASSWORD
+# No top-level `secrets:` allowlist on purpose: when that key exists it is authoritative and
+# must list every secret the workflows use, so adding it could break the other jobs.
+# Why this exists: the Nov 26 outage ran 15 days with no message sent, because the incident
+# issues are opened by the repo owner's own account, which GitHub does not email.
+
 sites:
   # The marketing site and dashboard.
   - name: Dashboard
